@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shop — LUXE Premium Store</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<nav id="navbar">
+  <div class="nav-top">✦ Free shipping on orders over $150 &nbsp;|&nbsp; Use code <strong>LUXE20</strong> for 20% off ✦</div>
+  <div class="nav-main">
+    <div class="container">
+      <div class="nav-inner">
+        <a href="index.html" class="nav-logo">
+          <span class="logo-text">LUXE</span>
+          <span class="logo-tagline">Premium Collection</span>
+        </a>
+        <ul class="nav-links">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="shop.html" class="nav-link active">Shop</a></li>
+          <li><a href="shop.html#categories" class="nav-link">Categories</a></li>
+          <li><a href="about.html" class="nav-link">About</a></li>
+          <li><a href="contact.html" class="nav-link">Contact</a></li>
+        </ul>
+        <div class="nav-actions">
+          <button class="btn-icon" title="Search" onclick="toggleSearch()"><i class="fas fa-search"></i></button>
+          <button class="btn-icon" title="Wishlist"><i class="far fa-heart"></i><span class="cart-count" id="wishlist-count">0</span></button>
+          <button class="btn-icon cart-badge" onclick="openCart()">
+            <i class="fas fa-shopping-bag"></i>
+            <span class="cart-count" id="cart-count">0</span>
+          </button>
+          <button class="hamburger" id="hamburger" onclick="toggleMobileNav()"><span></span><span></span><span></span></button>
+        </div>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<nav class="nav-mobile" id="mobileNav">
+  <button class="btn-icon" onclick="toggleMobileNav()" style="position:absolute;top:24px;right:24px;"><i class="fas fa-times"></i></button>
+  <a href="index.html" class="nav-link" onclick="toggleMobileNav()">Home</a>
+  <a href="shop.html" class="nav-link" onclick="toggleMobileNav()">Shop</a>
+  <a href="about.html" class="nav-link" onclick="toggleMobileNav()">About</a>
+  <a href="contact.html" class="nav-link" onclick="toggleMobileNav()">Contact</a>
+</nav>
+
+<!-- Page Hero -->
+<div style="background:var(--cream);padding:128px 0 60px;text-align:center;">
+  <div class="container">
+    <nav class="breadcrumb"><a href="index.html">Home</a><span class="sep">/</span><span>Shop</span></nav>
+    <span class="section-label" style="display:block;margin-bottom:12px;">Our Collection</span>
+    <h1 class="section-title">Shop All Products</h1>
+    <p style="color:var(--text-muted);margin-top:12px;font-size:15px;">Discover <span id="total-count">—</span> luxury pieces, curated for you</p>
+  </div>
+</div>
+
+<!-- ======== CATEGORIES SECTION ======== -->
+<section class="section" style="padding-bottom:0;" id="categories">
+  <div class="container">
+    <div style="display:flex;gap:12px;overflow-x:auto;padding-bottom:16px;" class="fade-in">
+      <button class="btn btn-secondary btn-sm" onclick="filterShopCategory('all')" id="cat-btn-all">All</button>
+      <button class="btn btn-outline btn-sm" onclick="filterShopCategory('Fragrances')" id="cat-btn-Fragrances"><i class="fas fa-spray-can"></i> Fragrances</button>
+      <button class="btn btn-outline btn-sm" onclick="filterShopCategory('Watches')" id="cat-btn-Watches"><i class="far fa-clock"></i> Watches</button>
+      <button class="btn btn-outline btn-sm" onclick="filterShopCategory('Bags')" id="cat-btn-Bags"><i class="fas fa-shopping-bag"></i> Bags</button>
+      <button class="btn btn-outline btn-sm" onclick="filterShopCategory('Skincare')" id="cat-btn-Skincare"><i class="fas fa-leaf"></i> Skincare</button>
+      <button class="btn btn-outline btn-sm" onclick="filterShopCategory('Accessories')" id="cat-btn-Accessories"><i class="fas fa-gem"></i> Accessories</button>
+    </div>
+  </div>
+</section>
+
+<!-- ======== SHOP LAYOUT ======== -->
+<div class="container">
+  <div class="shop-layout">
+
+    <!-- Sidebar Filters -->
+    <aside class="sidebar fade-in">
+      <div class="sidebar-section">
+        <h3 class="sidebar-title">Filter By</h3>
+        <button class="btn btn-outline btn-sm btn-full" onclick="clearFilters()" style="margin-top:4px;">
+          <i class="fas fa-times"></i> Clear All
+        </button>
+      </div>
+
+      <div class="sidebar-section">
+        <h3 class="sidebar-title">Category</h3>
+        <div class="filter-option" onclick="filterShopCategory('all')">
+          <label style="cursor:pointer;"><input type="radio" name="cat" value="all" checked onchange="filterShopCategory('all')" /> All Products</label>
+          <span class="filter-count" id="count-all">6</span>
+        </div>
+        <div class="filter-option">
+          <label style="cursor:pointer;"><input type="radio" name="cat" value="Fragrances" onchange="filterShopCategory('Fragrances')" /> Fragrances</label>
+          <span class="filter-count" id="count-Fragrances">1</span>
+        </div>
+        <div class="filter-option">
+          <label style="cursor:pointer;"><input type="radio" name="cat" value="Watches" onchange="filterShopCategory('Watches')" /> Watches</label>
+          <span class="filter-count" id="count-Watches">2</span>
+        </div>
+        <div class="filter-option">
+          <label style="cursor:pointer;"><input type="radio" name="cat" value="Bags" onchange="filterShopCategory('Bags')" /> Bags</label>
+          <span class="filter-count" id="count-Bags">2</span>
+        </div>
+        <div class="filter-option">
+          <label style="cursor:pointer;"><input type="radio" name="cat" value="Skincare" onchange="filterShopCategory('Skincare')" /> Skincare</label>
+          <span class="filter-count" id="count-Skincare">1</span>
+        </div>
+      </div>
+
+      <div class="sidebar-section">
+        <h3 class="sidebar-title">Price Range</h3>
+        <div class="price-range">
+          <input type="range" id="price-range" min="0" max="2000" value="2000" oninput="filterByPrice(this.value)" />
+          <div class="price-range-values">
+            <span>$0</span>
+            <span id="price-max-label">Up to $2000</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="sidebar-section">
+        <h3 class="sidebar-title">Rating</h3>
+        <div class="filter-option" onclick="filterByRating(4)">
+          <label style="cursor:pointer;display:flex;align-items:center;gap:4px;">
+            <input type="radio" name="rating" value="4" onchange="filterByRating(4)" />
+            <span style="color:var(--gold);">★★★★</span>+ & Above
+          </label>
+        </div>
+        <div class="filter-option" onclick="filterByRating(3)">
+          <label style="cursor:pointer;display:flex;align-items:center;gap:4px;">
+            <input type="radio" name="rating" value="3" onchange="filterByRating(3)" />
+            <span style="color:var(--gold);">★★★</span>+ & Above
+          </label>
+        </div>
+        <div class="filter-option" onclick="filterByRating(0)">
+          <label style="cursor:pointer;">
+            <input type="radio" name="rating" value="0" checked onchange="filterByRating(0)" /> All Ratings
+          </label>
+        </div>
+      </div>
+
+      <div class="sidebar-section">
+        <h3 class="sidebar-title">Availability</h3>
+        <div class="filter-option">
+          <label style="cursor:pointer;display:flex;align-items:center;gap:8px;">
+            <input type="checkbox" id="in-stock-filter" onchange="applyFilters()" style="accent-color:var(--gold);" />
+            In Stock Only
+          </label>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Products Grid -->
+    <div>
+      <div class="shop-toolbar fade-in">
+        <p class="results-count"><span id="results-count">0</span> products found</p>
+        <select class="sort-select" id="sort-select" onchange="sortProducts(this.value)">
+          <option value="default">Sort: Featured</option>
+          <option value="price-asc">Price: Low to High</option>
+          <option value="price-desc">Price: High to Low</option>
+          <option value="rating">Best Rated</option>
+          <option value="newest">Newest First</option>
+        </select>
+      </div>
+
+      <div class="products-grid" id="shop-products-grid">
+        <div class="product-card skeleton" style="min-height:420px;"></div>
+        <div class="product-card skeleton" style="min-height:420px;"></div>
+        <div class="product-card skeleton" style="min-height:420px;"></div>
+      </div>
+
+      <div id="no-results" style="display:none;text-align:center;padding:60px 0;">
+        <i class="fas fa-search" style="font-size:40px;color:var(--border);margin-bottom:16px;display:block;"></i>
+        <h3 style="font-family:var(--font-serif);margin-bottom:8px;">No Products Found</h3>
+        <p style="color:var(--text-muted);">Try adjusting your filters</p>
+        <button onclick="clearFilters()" class="btn btn-outline" style="margin-top:16px;">Clear Filters</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Footer minimal -->
+<footer>
+  <div class="container">
+    <div class="footer-main">
+      <div class="footer-brand">
+        <div class="logo-text">LUXE</div>
+        <span class="logo-tagline">Premium Collection</span>
+        <p class="footer-desc">Curating the world's finest luxury goods.</p>
+        <div class="footer-social">
+          <a href="#" class="social-btn"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="social-btn"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" class="social-btn"><i class="fab fa-twitter"></i></a>
+          <a href="#" class="social-btn"><i class="fab fa-pinterest-p"></i></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4 class="footer-col-title">Quick Links</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="shop.html">Shop All</a></li>
+          <li><a href="about.html">Our Story</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4 class="footer-col-title">Customer Care</h4>
+        <ul>
+          <li><a href="index.html#faq">FAQ</a></li>
+          <li><a href="#">Returns</a></li>
+          <li><a href="#">Shipping</a></li>
+          <li><a href="#">Track Order</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copy">© 2025 LUXE Premium Collection. All rights reserved.</p>
+      <div class="footer-payment-icons">
+        <span class="pay-icon">VISA</span><span class="pay-icon">MC</span><span class="pay-icon">PayPal</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<div class="cart-overlay" id="cart-overlay" onclick="closeCart()"></div>
+<div class="cart-drawer" id="cart-drawer">
+  <div class="cart-header">
+    <h3>Shopping Bag</h3>
+    <button class="cart-close" onclick="closeCart()"><i class="fas fa-times"></i></button>
+  </div>
+  <div class="cart-items" id="cart-items-list">
+    <div class="cart-empty" id="cart-empty-state">
+      <i class="fas fa-shopping-bag"></i>
+      <p>Your bag is empty</p>
+      <button class="btn btn-secondary btn-sm" onclick="closeCart()">Start Shopping</button>
+    </div>
+  </div>
+  <div class="cart-footer" id="cart-footer" style="display:none;">
+    <div class="cart-subtotal">
+      <span class="cart-subtotal-label">Subtotal</span>
+      <span class="cart-subtotal-value" id="cart-total">$0</span>
+    </div>
+    <p class="cart-free-ship" id="cart-ship-msg"><i class="fas fa-truck"></i> Free shipping on this order!</p>
+    <a href="checkout.html" class="btn btn-secondary btn-full btn-lg">Checkout <i class="fas fa-arrow-right" style="font-size:11px;"></i></a>
+    <button class="btn btn-ghost btn-full" onclick="closeCart()" style="margin-top:8px;">Continue Shopping</button>
+  </div>
+</div>
+
+<div class="toast-container" id="toast-container"></div>
+<div class="lightbox" id="lightbox">
+  <button class="lightbox-close" onclick="closeLightbox()"><i class="fas fa-times"></i></button>
+  <img src="" alt="" id="lightbox-img" />
+</div>
+<button class="scroll-top" id="scroll-top" onclick="window.scrollTo({top:0,behavior:'smooth'})"><i class="fas fa-chevron-up"></i></button>
+
+<script src="js/cart.js"></script>
+<script src="js/shop.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

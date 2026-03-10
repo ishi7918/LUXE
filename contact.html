@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact — LUXE Premium Store</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<nav id="navbar">
+  <div class="nav-top">✦ Free shipping on orders over $150 &nbsp;|&nbsp; Use code <strong>LUXE20</strong> for 20% off ✦</div>
+  <div class="nav-main">
+    <div class="container">
+      <div class="nav-inner">
+        <a href="index.html" class="nav-logo"><span class="logo-text">LUXE</span><span class="logo-tagline">Premium Collection</span></a>
+        <ul class="nav-links">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="shop.html" class="nav-link">Shop</a></li>
+          <li><a href="shop.html#categories" class="nav-link">Categories</a></li>
+          <li><a href="about.html" class="nav-link">About</a></li>
+          <li><a href="contact.html" class="nav-link active">Contact</a></li>
+        </ul>
+        <div class="nav-actions">
+          <button class="btn-icon" title="Search"><i class="fas fa-search"></i></button>
+          <button class="btn-icon cart-badge" onclick="openCart()"><i class="fas fa-shopping-bag"></i><span class="cart-count" id="cart-count">0</span></button>
+          <button class="hamburger" id="hamburger" onclick="toggleMobileNav()"><span></span><span></span><span></span></button>
+        </div>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<nav class="nav-mobile" id="mobileNav">
+  <button class="btn-icon" onclick="toggleMobileNav()" style="position:absolute;top:24px;right:24px;"><i class="fas fa-times"></i></button>
+  <a href="index.html" class="nav-link" onclick="toggleMobileNav()">Home</a>
+  <a href="shop.html" class="nav-link" onclick="toggleMobileNav()">Shop</a>
+  <a href="about.html" class="nav-link" onclick="toggleMobileNav()">About</a>
+  <a href="contact.html" class="nav-link" onclick="toggleMobileNav()">Contact</a>
+</nav>
+
+<!-- Page Hero -->
+<div style="background:var(--cream);padding:128px 0 64px;text-align:center;">
+  <div class="container">
+    <nav class="breadcrumb"><a href="index.html">Home</a><span class="sep">/</span><span>Contact</span></nav>
+    <span class="section-label" style="display:block;margin-bottom:12px;margin-top:16px;">We're Here for You</span>
+    <h1 class="section-title" style="margin-bottom:12px;">Get in Touch</h1>
+    <p style="color:var(--text-muted);font-size:15px;max-width:480px;margin:0 auto;">Our dedicated concierge team is available 7 days a week to assist with any enquiry.</p>
+  </div>
+</div>
+
+<!-- ======== CONTACT SECTION ======== -->
+<section class="section">
+  <div class="container">
+    <div class="contact-grid fade-in">
+      <!-- Info -->
+      <div>
+        <h2 style="font-family:var(--font-serif);font-size:32px;margin-bottom:16px;">Luxury Concierge<br /><em style="color:var(--gold-dark);">at Your Service</em></h2>
+        <p style="color:var(--text-secondary);font-size:15px;line-height:1.8;margin-bottom:40px;">
+          Whether you need styling advice, product authentication, bespoke orders, or after-sale support — our team of luxury specialists is ready to assist.
+        </p>
+
+        <div class="contact-card">
+          <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+          <div>
+            <span class="contact-label">Our Address</span>
+            <span class="contact-value">14 Maison d'Or Avenue<br/>Paris, France 75001</span>
+          </div>
+        </div>
+
+        <div class="contact-card">
+          <div class="contact-icon"><i class="fas fa-phone"></i></div>
+          <div>
+            <span class="contact-label">Phone</span>
+            <span class="contact-value">+1 (800) 589-LUXE</span>
+          </div>
+        </div>
+
+        <div class="contact-card">
+          <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+          <div>
+            <span class="contact-label">Email</span>
+            <span class="contact-value">concierge@luxestore.com</span>
+          </div>
+        </div>
+
+        <div class="contact-card">
+          <div class="contact-icon"><i class="fas fa-clock"></i></div>
+          <div>
+            <span class="contact-label">Opening Hours</span>
+            <span class="contact-value">Monday – Saturday: 9AM – 8PM EST<br/>Sunday: 10AM – 6PM EST</span>
+          </div>
+        </div>
+
+        <!-- Response Time Badge -->
+        <div style="background:var(--gold-pale);border:1px solid var(--gold);border-radius:var(--radius-md);padding:20px 24px;margin-top:32px;display:flex;align-items:center;gap:16px;">
+          <i class="fas fa-bolt" style="font-size:24px;color:var(--gold-dark);"></i>
+          <div>
+            <p style="font-weight:700;font-size:14px;color:var(--text-primary);margin-bottom:2px;">Average Response Time</p>
+            <p style="font-size:13px;color:var(--text-secondary);">We typically respond within <strong>2 hours</strong> during business hours.</p>
+          </div>
+        </div>
+
+        <!-- Social Media Links -->
+        <div style="margin-top:40px;">
+          <p style="font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--text-muted);margin-bottom:16px;">Connect With Us</p>
+          <div style="display:flex;gap:12px;">
+            <a href="#" style="display:flex;align-items:center;gap:8px;padding:10px 16px;border:1.5px solid var(--border);border-radius:var(--radius-sm);font-size:13px;font-weight:600;color:var(--text-secondary);transition:var(--transition);" onmouseenter="this.style.borderColor='var(--gold)';this.style.color='var(--gold)'" onmouseleave="this.style.borderColor='var(--border)';this.style.color='var(--text-secondary)'">
+              <i class="fab fa-instagram"></i> Instagram
+            </a>
+            <a href="#" style="display:flex;align-items:center;gap:8px;padding:10px 16px;border:1.5px solid var(--border);border-radius:var(--radius-sm);font-size:13px;font-weight:600;color:var(--text-secondary);transition:var(--transition);" onmouseenter="this.style.borderColor='var(--gold)';this.style.color='var(--gold)'" onmouseleave="this.style.borderColor='var(--border)';this.style.color='var(--text-secondary)'">
+              <i class="fab fa-facebook-f"></i> Facebook
+            </a>
+            <a href="#" style="display:flex;align-items:center;gap:8px;padding:10px 16px;border:1.5px solid var(--border);border-radius:var(--radius-sm);font-size:13px;font-weight:600;color:var(--text-secondary);transition:var(--transition);" onmouseenter="this.style.borderColor='var(--gold)';this.style.color='var(--gold)'" onmouseleave="this.style.borderColor='var(--border)';this.style.color='var(--text-secondary)'">
+              <i class="fab fa-twitter"></i> Twitter
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Form -->
+      <div class="contact-form-wrap fade-in fade-in-delay-1">
+        <h3 style="font-family:var(--font-serif);font-size:24px;margin-bottom:8px;">Send a Message</h3>
+        <p style="font-size:13px;color:var(--text-muted);margin-bottom:28px;">Fill in the form below and our team will be in touch within 24 hours.</p>
+
+        <form onsubmit="submitContactForm(event)" id="contact-form">
+          <div class="form-row">
+            <div class="form-group">
+              <label>First Name <span style="color:#e53e3e;">*</span></label>
+              <input type="text" class="form-control" placeholder="John" id="c-first" required />
+            </div>
+            <div class="form-group">
+              <label>Last Name <span style="color:#e53e3e;">*</span></label>
+              <input type="text" class="form-control" placeholder="Doe" id="c-last" required />
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Email Address <span style="color:#e53e3e;">*</span></label>
+            <input type="email" class="form-control" placeholder="john@example.com" id="c-email" required />
+          </div>
+          <div class="form-group">
+            <label>Phone Number</label>
+            <input type="tel" class="form-control" placeholder="+1 (555) 000-0000" id="c-phone" />
+          </div>
+          <div class="form-group">
+            <label>Subject <span style="color:#e53e3e;">*</span></label>
+            <select class="form-control" id="c-subject" required>
+              <option value="">Select a topic</option>
+              <option value="order">Order Enquiry</option>
+              <option value="product">Product Information</option>
+              <option value="returns">Returns & Exchanges</option>
+              <option value="authentication">Product Authentication</option>
+              <option value="bespoke">Bespoke / Custom Orders</option>
+              <option value="vip">VIP Membership</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Message <span style="color:#e53e3e;">*</span></label>
+            <textarea class="form-control" rows="5" placeholder="Tell us how we can assist you..." id="c-message" required></textarea>
+          </div>
+          <div style="margin-bottom:20px;">
+            <label style="display:flex;align-items:flex-start;gap:10px;cursor:pointer;font-size:13px;color:var(--text-secondary);line-height:1.5;">
+              <input type="checkbox" required style="accent-color:var(--gold);margin-top:2px;flex-shrink:0;" />
+              I agree to the <a href="#" style="color:var(--gold);">Privacy Policy</a> and consent to being contacted regarding my enquiry.
+            </label>
+          </div>
+          <button type="submit" class="btn btn-secondary btn-full btn-lg" id="contact-submit-btn">
+            <i class="fas fa-paper-plane"></i> Send Message
+          </button>
+        </form>
+
+        <!-- Success Message -->
+        <div id="contact-success" style="display:none;text-align:center;padding:40px 0;">
+          <div style="width:64px;height:64px;border-radius:50%;background:var(--gold-pale);border:3px solid var(--gold);display:flex;align-items:center;justify-content:center;margin:0 auto 20px;font-size:28px;color:var(--gold);">
+            <i class="fas fa-check"></i>
+          </div>
+          <h3 style="font-family:var(--font-serif);font-size:22px;margin-bottom:8px;">Message Sent!</h3>
+          <p style="color:var(--text-secondary);font-size:14px;line-height:1.7;">Thank you for reaching out. Our concierge team will respond to your message within 2–4 business hours.</p>
+          <button onclick="resetContactForm()" class="btn btn-outline" style="margin-top:20px;">Send Another Message</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ Snippet -->
+<section class="section faq-section">
+  <div class="container">
+    <div class="section-header fade-in">
+      <span class="section-label">Quick Answers</span>
+      <h2 class="section-title">Common Questions</h2>
+      <div class="divider-gold"></div>
+    </div>
+    <div class="faq-list fade-in">
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          <span>How quickly will I receive a response?</span>
+          <div class="faq-icon"><i class="fas fa-plus"></i></div>
+        </div>
+        <div class="faq-answer">
+          <p>Our concierge team is available Monday through Saturday, 9AM–8PM EST and Sunday 10AM–6PM. We aim to respond to all enquiries within 2 hours during business hours. For urgent matters, please call us directly at +1 (800) 589-LUXE.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          <span>Can I request a personal shopping consultation?</span>
+          <div class="faq-icon"><i class="fas fa-plus"></i></div>
+        </div>
+        <div class="faq-answer">
+          <p>Absolutely. Our personal styling service is available for VIP members and high-value orders. You can schedule a one-on-one consultation with one of our luxury specialists via phone, video call, or in-person at our Paris showroom. Simply contact us to arrange.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          <span>Do you have a physical showroom I can visit?</span>
+          <div class="faq-icon"><i class="fas fa-plus"></i></div>
+        </div>
+        <div class="faq-answer">
+          <p>Yes, our flagship showroom is located at 14 Maison d'Or Avenue in the heart of Paris. Visits are by appointment only to ensure a personalised, unhurried experience. Please contact us to schedule your appointment.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-main">
+      <div class="footer-brand">
+        <div class="logo-text">LUXE</div><span class="logo-tagline">Premium Collection</span>
+        <p class="footer-desc">Curating the world's finest luxury goods.</p>
+        <div class="footer-social">
+          <a href="#" class="social-btn"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="social-btn"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" class="social-btn"><i class="fab fa-twitter"></i></a>
+          <a href="#" class="social-btn"><i class="fab fa-pinterest-p"></i></a>
+        </div>
+      </div>
+      <div class="footer-col"><h4 class="footer-col-title">Quick Links</h4><ul><li><a href="index.html">Home</a></li><li><a href="shop.html">Shop All</a></li><li><a href="about.html">Our Story</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+      <div class="footer-col"><h4 class="footer-col-title">Customer Care</h4><ul><li><a href="#">FAQ</a></li><li><a href="#">Returns</a></li><li><a href="#">Shipping</a></li></ul></div>
+    </div>
+    <div class="footer-bottom"><p class="footer-copy">© 2025 LUXE Premium Collection. All rights reserved.</p></div>
+  </div>
+</footer>
+
+<div class="cart-overlay" id="cart-overlay" onclick="closeCart()"></div>
+<div class="cart-drawer" id="cart-drawer">
+  <div class="cart-header"><h3>Shopping Bag</h3><button class="cart-close" onclick="closeCart()"><i class="fas fa-times"></i></button></div>
+  <div class="cart-items" id="cart-items-list"><div class="cart-empty" id="cart-empty-state"><i class="fas fa-shopping-bag"></i><p>Your bag is empty</p></div></div>
+  <div class="cart-footer" id="cart-footer" style="display:none;"><div class="cart-subtotal"><span class="cart-subtotal-label">Subtotal</span><span class="cart-subtotal-value" id="cart-total">$0</span></div><a href="checkout.html" class="btn btn-secondary btn-full btn-lg">Checkout</a></div>
+</div>
+<div class="toast-container" id="toast-container"></div>
+<button class="scroll-top" id="scroll-top" onclick="window.scrollTo({top:0,behavior:'smooth'})"><i class="fas fa-chevron-up"></i></button>
+<script src="js/cart.js"></script><script src="js/main.js"></script>
+
+<script>
+function submitContactForm(e) {
+  e.preventDefault();
+  const btn = document.getElementById('contact-submit-btn');
+  btn.innerHTML = '<i class="fas fa-circle-notch fa-spin"></i> Sending...';
+  btn.disabled = true;
+  setTimeout(() => {
+    document.getElementById('contact-form').style.display = 'none';
+    document.getElementById('contact-success').style.display = 'block';
+  }, 1500);
+}
+function resetContactForm() {
+  document.getElementById('contact-form').reset();
+  document.getElementById('contact-form').style.display = 'block';
+  document.getElementById('contact-success').style.display = 'none';
+  const btn = document.getElementById('contact-submit-btn');
+  btn.innerHTML = '<i class="fas fa-paper-plane"></i> Send Message';
+  btn.disabled = false;
+}
+</script>
+</body>
+</html>

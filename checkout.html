@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Checkout — LUXE Premium Store</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<!-- Minimal Nav for Checkout -->
+<nav id="navbar">
+  <div class="nav-main" style="border-bottom:1px solid var(--border);">
+    <div class="container">
+      <div class="nav-inner">
+        <a href="index.html" class="nav-logo">
+          <span class="logo-text">LUXE</span>
+          <span class="logo-tagline">Premium Collection</span>
+        </a>
+        <div style="display:flex;align-items:center;gap:8px;font-size:13px;color:var(--text-muted);">
+          <i class="fas fa-lock" style="color:var(--gold);"></i> Secure Checkout
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <a href="shop.html" style="font-size:13px;color:var(--text-muted);">
+            <i class="fas fa-arrow-left"></i> Back to Shop
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- Progress Steps -->
+<div style="background:var(--white);border-bottom:1px solid var(--border);padding:20px 0;">
+  <div class="container">
+    <div style="display:flex;align-items:center;justify-content:center;gap:8px;">
+      <div style="display:flex;align-items:center;gap:8px;" class="step-indicator active">
+        <div style="width:28px;height:28px;border-radius:50%;background:var(--black);color:white;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;">1</div>
+        <span style="font-size:13px;font-weight:600;color:var(--text-primary);">Cart</span>
+      </div>
+      <div style="height:1px;width:40px;background:var(--border);"></div>
+      <div style="display:flex;align-items:center;gap:8px;" class="step-indicator active">
+        <div style="width:28px;height:28px;border-radius:50%;background:var(--gold);color:white;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;">2</div>
+        <span style="font-size:13px;font-weight:600;color:var(--gold);">Checkout</span>
+      </div>
+      <div style="height:1px;width:40px;background:var(--border);"></div>
+      <div style="display:flex;align-items:center;gap:8px;">
+        <div style="width:28px;height:28px;border-radius:50%;background:var(--border);color:var(--text-muted);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;">3</div>
+        <span style="font-size:13px;font-weight:600;color:var(--text-muted);">Confirmation</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ======== CHECKOUT SECTION ======== -->
+<section class="checkout-section">
+  <div class="container">
+    <div class="checkout-grid">
+
+      <!-- Left: Form -->
+      <div class="checkout-form-section fade-in">
+
+        <!-- Contact Info -->
+        <div class="checkout-step">
+          <div class="step-header">
+            <div class="step-num">1</div>
+            <h3 class="step-title">Contact Information</h3>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>First Name</label>
+              <input type="text" class="form-control" placeholder="John" id="first-name" />
+            </div>
+            <div class="form-group">
+              <label>Last Name</label>
+              <input type="text" class="form-control" placeholder="Doe" id="last-name" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Email Address</label>
+            <input type="email" class="form-control" placeholder="john@example.com" id="email" />
+          </div>
+          <div class="form-group">
+            <label>Phone Number</label>
+            <input type="tel" class="form-control" placeholder="+1 (555) 000-0000" id="phone" />
+          </div>
+        </div>
+
+        <!-- Shipping Address -->
+        <div class="checkout-step">
+          <div class="step-header">
+            <div class="step-num">2</div>
+            <h3 class="step-title">Shipping Address</h3>
+          </div>
+          <div class="form-group">
+            <label>Country / Region</label>
+            <select class="form-control" id="country">
+              <option value="">Select Country</option>
+              <option value="US" selected>United States</option>
+              <option value="UK">United Kingdom</option>
+              <option value="CA">Canada</option>
+              <option value="FR">France</option>
+              <option value="DE">Germany</option>
+              <option value="AU">Australia</option>
+              <option value="IN">India</option>
+              <option value="AE">UAE</option>
+              <option value="SG">Singapore</option>
+              <option value="JP">Japan</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Street Address</label>
+            <input type="text" class="form-control" placeholder="123 Main Street" id="address" />
+          </div>
+          <div class="form-group">
+            <label>Apartment, Suite, etc. (Optional)</label>
+            <input type="text" class="form-control" placeholder="Apt 4B" id="address2" />
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>City</label>
+              <input type="text" class="form-control" placeholder="New York" id="city" />
+            </div>
+            <div class="form-group">
+              <label>State / Province</label>
+              <input type="text" class="form-control" placeholder="NY" id="state" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label>ZIP / Postal Code</label>
+            <input type="text" class="form-control" placeholder="10001" id="zip" style="max-width:200px;" />
+          </div>
+
+          <!-- Shipping Method -->
+          <div class="form-group" style="margin-top:24px;">
+            <label style="margin-bottom:12px;display:block;">Shipping Method</label>
+            <div style="display:flex;flex-direction:column;gap:10px;">
+              <label class="payment-option" id="ship-standard" onclick="selectShipping(this,'standard',0)" style="cursor:pointer;">
+                <input type="radio" name="shipping" value="standard" checked />
+                <div class="payment-icon"><i class="fas fa-shipping-fast"></i></div>
+                <div>
+                  <span class="payment-label">Standard Shipping</span>
+                  <span class="payment-sub">5–7 business days</span>
+                </div>
+                <span style="font-weight:700;color:var(--gold-dark);margin-left:auto;">FREE</span>
+              </label>
+              <label class="payment-option" id="ship-express" onclick="selectShipping(this,'express',25)" style="cursor:pointer;">
+                <input type="radio" name="shipping" value="express" />
+                <div class="payment-icon"><i class="fas fa-bolt"></i></div>
+                <div>
+                  <span class="payment-label">Express Delivery</span>
+                  <span class="payment-sub">2–3 business days</span>
+                </div>
+                <span style="font-weight:700;margin-left:auto;">$25</span>
+              </label>
+              <label class="payment-option" id="ship-overnight" onclick="selectShipping(this,'overnight',45)" style="cursor:pointer;">
+                <input type="radio" name="shipping" value="overnight" />
+                <div class="payment-icon"><i class="fas fa-plane"></i></div>
+                <div>
+                  <span class="payment-label">Overnight Delivery</span>
+                  <span class="payment-sub">Next business day</span>
+                </div>
+                <span style="font-weight:700;margin-left:auto;">$45</span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Payment -->
+        <div class="checkout-step">
+          <div class="step-header">
+            <div class="step-num">3</div>
+            <h3 class="step-title">Payment</h3>
+          </div>
+          <div class="payment-methods" id="payment-methods">
+            <div class="payment-option selected" onclick="selectPayment(this,'card')" style="cursor:pointer;">
+              <input type="radio" name="payment" value="card" checked />
+              <div class="payment-icon"><i class="far fa-credit-card"></i></div>
+              <div>
+                <span class="payment-label">Credit / Debit Card</span>
+                <span class="payment-sub">Visa, Mastercard, Amex</span>
+              </div>
+              <div style="display:flex;gap:4px;margin-left:auto;">
+                <span class="pay-icon" style="background:rgba(0,0,0,0.05);">VISA</span>
+                <span class="pay-icon" style="background:rgba(0,0,0,0.05);">MC</span>
+              </div>
+            </div>
+
+            <div class="payment-option" onclick="selectPayment(this,'paypal')" style="cursor:pointer;">
+              <input type="radio" name="payment" value="paypal" />
+              <div class="payment-icon" style="color:#003087;"><i class="fab fa-paypal"></i></div>
+              <div>
+                <span class="payment-label">PayPal</span>
+                <span class="payment-sub">Pay securely with PayPal</span>
+              </div>
+            </div>
+
+            <div class="payment-option" onclick="selectPayment(this,'upi')" style="cursor:pointer;">
+              <input type="radio" name="payment" value="upi" />
+              <div class="payment-icon"><i class="fas fa-mobile-alt"></i></div>
+              <div>
+                <span class="payment-label">UPI / Google Pay</span>
+                <span class="payment-sub">Pay via UPI ID or QR</span>
+              </div>
+            </div>
+
+            <div class="payment-option" onclick="selectPayment(this,'apple')" style="cursor:pointer;">
+              <input type="radio" name="payment" value="apple" />
+              <div class="payment-icon"><i class="fab fa-apple-pay"></i></div>
+              <div>
+                <span class="payment-label">Apple Pay</span>
+                <span class="payment-sub">One-tap secure payment</span>
+              </div>
+            </div>
+
+            <div class="payment-option" onclick="selectPayment(this,'klarna')" style="cursor:pointer;">
+              <input type="radio" name="payment" value="klarna" />
+              <div class="payment-icon" style="color:#ff69b4;font-weight:900;font-size:11px;">K</div>
+              <div>
+                <span class="payment-label">Buy Now, Pay Later</span>
+                <span class="payment-sub">4 interest-free payments with Klarna</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card Fields -->
+          <div id="card-fields" style="margin-top:20px;">
+            <div class="form-group">
+              <label>Card Number</label>
+              <div style="position:relative;">
+                <input type="text" class="form-control" placeholder="1234 5678 9012 3456" id="card-number" maxlength="19" oninput="formatCardNumber(this)" />
+                <i class="far fa-credit-card" style="position:absolute;right:14px;top:50%;transform:translateY(-50%);color:var(--text-muted);"></i>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>Expiry Date</label>
+                <input type="text" class="form-control" placeholder="MM / YY" id="card-expiry" maxlength="7" oninput="formatExpiry(this)" />
+              </div>
+              <div class="form-group">
+                <label>CVV</label>
+                <div style="position:relative;">
+                  <input type="password" class="form-control" placeholder="•••" id="card-cvv" maxlength="4" />
+                  <i class="fas fa-lock" style="position:absolute;right:14px;top:50%;transform:translateY(-50%);color:var(--text-muted);font-size:12px;"></i>
+                </div>
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Name on Card</label>
+              <input type="text" class="form-control" placeholder="John Doe" id="card-name" />
+            </div>
+          </div>
+
+          <!-- Gift Section -->
+          <div style="margin-top:24px;padding-top:24px;border-top:1px solid var(--border);">
+            <label style="display:flex;align-items:center;gap:10px;cursor:pointer;font-size:14px;font-weight:600;">
+              <input type="checkbox" id="gift-wrap" style="accent-color:var(--gold);width:16px;height:16px;" onchange="updateGiftWrap()" />
+              <i class="fas fa-gift" style="color:var(--gold);"></i>
+              Add Gift Wrapping (+$12)
+            </label>
+            <div id="gift-message-area" style="display:none;margin-top:12px;">
+              <textarea class="form-control" rows="3" placeholder="Add a personal message..." id="gift-message"></textarea>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Order Summary -->
+      <div class="fade-in fade-in-delay-2">
+        <div class="order-summary-box">
+          <div class="order-summary-header">
+            <h3>Order Summary</h3>
+          </div>
+
+          <div class="order-summary-items" id="checkout-items">
+            <p style="color:rgba(255,255,255,0.5);font-size:14px;text-align:center;">Loading your cart...</p>
+          </div>
+
+          <div class="coupon-row">
+            <input type="text" class="input-field" placeholder="Promo code (e.g. LUXE20)" id="coupon-input" />
+            <button class="btn btn-secondary btn-sm" onclick="applyCoupon()" style="white-space:nowrap;">Apply</button>
+          </div>
+
+          <div class="order-totals">
+            <div class="total-row">
+              <span class="label">Subtotal</span>
+              <span class="val" id="checkout-subtotal">$0</span>
+            </div>
+            <div class="total-row">
+              <span class="label">Shipping</span>
+              <span class="val" id="checkout-shipping">Free</span>
+            </div>
+            <div class="total-row" id="discount-row" style="display:none;">
+              <span class="label" style="color:#38a169;">Discount (LUXE20)</span>
+              <span class="val" id="checkout-discount" style="color:#38a169;">-$0</span>
+            </div>
+            <div class="total-row">
+              <span class="label">Tax (8%)</span>
+              <span class="val" id="checkout-tax">$0</span>
+            </div>
+            <div class="total-row" id="gift-row" style="display:none;">
+              <span class="label">Gift Wrapping</span>
+              <span class="val">$12</span>
+            </div>
+            <div class="total-row total-grand">
+              <span class="label">Total</span>
+              <span class="val" id="checkout-grand">$0</span>
+            </div>
+          </div>
+
+          <div class="order-place">
+            <button class="btn btn-primary btn-full btn-lg" onclick="placeOrder()">
+              <i class="fas fa-lock"></i> Place Order Securely
+            </button>
+            <div class="secure-notice">
+              <i class="fas fa-shield-alt"></i>
+              256-bit SSL Encrypted · Safe & Secure Checkout
+            </div>
+            <div style="display:flex;justify-content:center;gap:8px;margin-top:12px;">
+              <span class="pay-icon">VISA</span>
+              <span class="pay-icon">MC</span>
+              <span class="pay-icon">AMEX</span>
+              <span class="pay-icon">PayPal</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Order Success Modal -->
+<div id="order-success-modal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.7);z-index:3000;align-items:center;justify-content:center;padding:24px;">
+  <div style="background:var(--white);border-radius:var(--radius-xl);padding:56px 48px;max-width:520px;width:100%;text-align:center;animation:slideInRight 0.4s ease;">
+    <div style="width:80px;height:80px;border-radius:50%;background:var(--gold-pale);border:3px solid var(--gold);display:flex;align-items:center;justify-content:center;margin:0 auto 24px;font-size:36px;color:var(--gold);">
+      <i class="fas fa-check"></i>
+    </div>
+    <h2 style="font-family:var(--font-serif);font-size:30px;margin-bottom:12px;">Order Confirmed!</h2>
+    <p style="color:var(--text-secondary);font-size:15px;line-height:1.7;margin-bottom:8px;">
+      Thank you for your purchase. Your order <strong id="order-number" style="color:var(--gold);">#LX-000000</strong> has been placed successfully.
+    </p>
+    <p style="color:var(--text-muted);font-size:13px;margin-bottom:32px;">A confirmation email has been sent to your address. Expect delivery within 5–7 business days.</p>
+    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+      <a href="index.html" class="btn btn-secondary">Back to Home</a>
+      <a href="shop.html" class="btn btn-primary">Continue Shopping</a>
+    </div>
+  </div>
+</div>
+
+<div class="toast-container" id="toast-container"></div>
+<button class="scroll-top" id="scroll-top" onclick="window.scrollTo({top:0,behavior:'smooth'})"><i class="fas fa-chevron-up"></i></button>
+
+<script src="js/cart.js"></script>
+<script src="js/checkout.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

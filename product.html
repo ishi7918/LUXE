@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Product — LUXE Premium Store</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<!-- NAVIGATION (same as index) -->
+<nav id="navbar">
+  <div class="nav-top">
+    ✦ Free shipping on orders over $150 &nbsp;|&nbsp; Use code <strong>LUXE20</strong> for 20% off ✦
+  </div>
+  <div class="nav-main">
+    <div class="container">
+      <div class="nav-inner">
+        <a href="index.html" class="nav-logo">
+          <span class="logo-text">LUXE</span>
+          <span class="logo-tagline">Premium Collection</span>
+        </a>
+        <ul class="nav-links">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="shop.html" class="nav-link active">Shop</a></li>
+          <li><a href="shop.html#categories" class="nav-link">Categories</a></li>
+          <li><a href="about.html" class="nav-link">About</a></li>
+          <li><a href="contact.html" class="nav-link">Contact</a></li>
+        </ul>
+        <div class="nav-actions">
+          <button class="btn-icon" title="Search" onclick="document.getElementById('search-overlay').classList.toggle('open')"><i class="fas fa-search"></i></button>
+          <button class="btn-icon" title="Wishlist"><i class="far fa-heart"></i></button>
+          <button class="btn-icon cart-badge" title="Cart" onclick="openCart()">
+            <i class="fas fa-shopping-bag"></i>
+            <span class="cart-count" id="cart-count">0</span>
+          </button>
+          <button class="hamburger" id="hamburger" onclick="toggleMobileNav()">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<nav class="nav-mobile" id="mobileNav">
+  <button class="btn-icon" onclick="toggleMobileNav()" style="position:absolute;top:24px;right:24px;"><i class="fas fa-times"></i></button>
+  <a href="index.html" class="nav-link" onclick="toggleMobileNav()">Home</a>
+  <a href="shop.html" class="nav-link" onclick="toggleMobileNav()">Shop</a>
+  <a href="shop.html#categories" class="nav-link" onclick="toggleMobileNav()">Categories</a>
+  <a href="about.html" class="nav-link" onclick="toggleMobileNav()">About</a>
+  <a href="contact.html" class="nav-link" onclick="toggleMobileNav()">Contact</a>
+</nav>
+
+<div id="search-overlay" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.85);z-index:2000;align-items:center;justify-content:center;padding:24px;">
+  <button onclick="document.getElementById('search-overlay').style.display='none'" style="position:absolute;top:24px;right:24px;background:none;border:none;color:white;font-size:28px;cursor:pointer;">&times;</button>
+  <div style="width:100%;max-width:600px;">
+    <p style="color:rgba(255,255,255,0.5);font-size:11px;letter-spacing:3px;text-transform:uppercase;text-align:center;margin-bottom:24px;">Search our collection</p>
+    <input type="text" placeholder="Search products..." oninput="handleSearch(this.value)"
+      style="width:100%;padding:20px 24px;border:none;border-radius:8px;font-size:18px;outline:none;background:white;color:#1a1a1a;" />
+  </div>
+</div>
+
+<!-- Page Breadcrumb -->
+<div class="page-hero">
+  <div class="container">
+    <nav class="breadcrumb">
+      <a href="index.html">Home</a>
+      <span class="sep">/</span>
+      <a href="shop.html">Shop</a>
+      <span class="sep">/</span>
+      <span id="product-breadcrumb">Product</span>
+    </nav>
+  </div>
+</div>
+
+<!-- ======== PRODUCT DETAIL ======== -->
+<section class="product-detail">
+  <div class="container">
+    <div class="product-detail-grid">
+
+      <!-- Gallery -->
+      <div>
+        <div class="gallery-main fade-in" onclick="openLightbox(document.getElementById('main-product-img').src)">
+          <img id="main-product-img" src="" alt="Product" />
+          <div class="gallery-zoom-icon"><i class="fas fa-search-plus"></i></div>
+        </div>
+        <div class="gallery-thumbs" id="gallery-thumbs"></div>
+      </div>
+
+      <!-- Info -->
+      <div class="fade-in fade-in-delay-1">
+        <p class="product-detail-cat" id="product-detail-cat">Category</p>
+        <h1 class="product-detail-name" id="product-detail-name">Loading...</h1>
+
+        <div class="product-detail-rating">
+          <div class="rating-stars-lg" id="product-detail-stars"></div>
+          <span class="rating-num" id="product-detail-rating">0</span>
+          <span class="rating-reviews" id="product-detail-reviews">(0 reviews)</span>
+        </div>
+
+        <div class="product-detail-price">
+          <span class="price-big" id="product-detail-price">$0</span>
+          <span class="price-orig-detail" id="product-detail-orig"></span>
+          <span class="price-save" id="product-detail-save" style="display:none;"></span>
+        </div>
+
+        <p style="font-size:15px;color:var(--text-secondary);line-height:1.8;margin-bottom:24px;" id="product-detail-desc">Loading product details...</p>
+
+        <div class="product-divider"></div>
+
+        <!-- Size Variant -->
+        <div id="size-section" style="margin-bottom:24px;">
+          <p class="variant-label">Select Size / Volume</p>
+          <div class="size-grid" id="size-options"></div>
+        </div>
+
+        <!-- Color Variant -->
+        <div id="color-section" style="margin-bottom:28px;">
+          <p class="variant-label">Colour: <span id="selected-color-name" style="font-weight:400;text-transform:none;letter-spacing:0;"></span></p>
+          <div class="color-grid" id="color-options">
+            <button class="color-btn active" style="background:#0a0a0a;" title="Black" onclick="selectColor(this,'Black')"></button>
+            <button class="color-btn" style="background:#c9a84c;" title="Gold" onclick="selectColor(this,'Gold')"></button>
+            <button class="color-btn" style="background:#faf8f4;" title="Ivory" onclick="selectColor(this,'Ivory')"></button>
+            <button class="color-btn" style="background:#8b4513;" title="Brown" onclick="selectColor(this,'Brown')"></button>
+          </div>
+        </div>
+
+        <!-- Quantity -->
+        <div class="qty-wrapper">
+          <div>
+            <p class="variant-label" style="margin-bottom:8px;">Quantity</p>
+            <div class="qty-control">
+              <button class="qty-btn" onclick="changeQty(-1)">−</button>
+              <input class="qty-input" type="number" id="qty-input" value="1" min="1" max="10" readonly />
+              <button class="qty-btn" onclick="changeQty(1)">+</button>
+            </div>
+          </div>
+          <div style="font-size:13px;color:var(--gold-dark);display:flex;align-items:center;gap:6px;margin-top:18px;">
+            <i class="fas fa-check-circle"></i> In Stock — Ships within 2–4 days
+          </div>
+        </div>
+
+        <!-- CTA Buttons -->
+        <div class="product-cta-row">
+          <button class="btn btn-secondary btn-lg" onclick="addCurrentToCart()">
+            <i class="fas fa-shopping-bag"></i> Add to Bag
+          </button>
+          <button class="btn btn-primary btn-lg" onclick="buyNow()">
+            Buy Now
+          </button>
+          <button class="btn-icon" id="wishlist-toggle" title="Add to Wishlist" onclick="toggleWishlistProduct()">
+            <i class="far fa-heart"></i>
+          </button>
+        </div>
+
+        <!-- Guarantees -->
+        <div class="product-guarantee">
+          <div class="guarantee-item">
+            <i class="fas fa-shield-alt"></i>
+            <span>Authentic Guarantee</span>
+          </div>
+          <div class="guarantee-item">
+            <i class="fas fa-undo"></i>
+            <span>30-Day Returns</span>
+          </div>
+          <div class="guarantee-item">
+            <i class="fas fa-lock"></i>
+            <span>Secure Payment</span>
+          </div>
+          <div class="guarantee-item">
+            <i class="fas fa-gift"></i>
+            <span>Gift Wrapping</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======== PRODUCT REVIEWS ======== -->
+<section class="section" style="background:var(--cream);">
+  <div class="container">
+    <div class="section-header fade-in">
+      <span class="section-label">Customer Reviews</span>
+      <h2 class="section-title">What They Say</h2>
+      <div class="divider-gold"></div>
+    </div>
+
+    <!-- Rating Summary -->
+    <div class="fade-in" style="max-width:700px;margin:0 auto 48px;background:var(--white);border:1px solid var(--border);border-radius:var(--radius-lg);padding:36px;display:flex;gap:48px;align-items:center;flex-wrap:wrap;">
+      <div style="text-align:center;flex-shrink:0;">
+        <div style="font-family:var(--font-serif);font-size:64px;font-weight:700;color:var(--black);line-height:1;" id="avg-rating-big">—</div>
+        <div style="display:flex;justify-content:center;gap:3px;color:var(--gold);margin:8px 0;" id="avg-rating-stars"></div>
+        <div style="font-size:13px;color:var(--text-muted);" id="avg-rating-count"></div>
+      </div>
+      <div style="flex:1;min-width:220px;" id="rating-bars"></div>
+    </div>
+
+    <!-- Reviews List -->
+    <div class="testimonials-grid" id="product-reviews-list">
+      <div class="testimonial-card skeleton" style="min-height:200px;"></div>
+      <div class="testimonial-card skeleton" style="min-height:200px;"></div>
+    </div>
+
+    <!-- Write Review -->
+    <div class="fade-in" style="max-width:700px;margin:48px auto 0;background:var(--white);border:1px solid var(--border);border-radius:var(--radius-lg);padding:40px;">
+      <h3 style="font-family:var(--font-serif);font-size:22px;margin-bottom:24px;">Write a Review</h3>
+      <div style="margin-bottom:20px;">
+        <p class="variant-label" style="margin-bottom:8px;">Your Rating</p>
+        <div style="display:flex;gap:6px;" id="review-star-picker">
+          <i class="far fa-star" style="font-size:24px;color:var(--gold);cursor:pointer;" onclick="setReviewRating(1)" onmouseover="hoverReviewStars(1)" onmouseout="resetReviewStars()"></i>
+          <i class="far fa-star" style="font-size:24px;color:var(--gold);cursor:pointer;" onclick="setReviewRating(2)" onmouseover="hoverReviewStars(2)" onmouseout="resetReviewStars()"></i>
+          <i class="far fa-star" style="font-size:24px;color:var(--gold);cursor:pointer;" onclick="setReviewRating(3)" onmouseover="hoverReviewStars(3)" onmouseout="resetReviewStars()"></i>
+          <i class="far fa-star" style="font-size:24px;color:var(--gold);cursor:pointer;" onclick="setReviewRating(4)" onmouseover="hoverReviewStars(4)" onmouseout="resetReviewStars()"></i>
+          <i class="far fa-star" style="font-size:24px;color:var(--gold);cursor:pointer;" onclick="setReviewRating(5)" onmouseover="hoverReviewStars(5)" onmouseout="resetReviewStars()"></i>
+        </div>
+      </div>
+      <form onsubmit="submitReview(event)">
+        <div class="form-row">
+          <div class="form-group"><input type="text" class="form-control" placeholder="Your Name" id="review-name" required /></div>
+          <div class="form-group"><input type="email" class="form-control" placeholder="Email" id="review-email" required /></div>
+        </div>
+        <div class="form-group">
+          <textarea class="form-control" rows="4" placeholder="Share your experience with this product..." id="review-text" required></textarea>
+        </div>
+        <button type="submit" class="btn btn-secondary">
+          <i class="fas fa-paper-plane"></i> Submit Review
+        </button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ======== RELATED PRODUCTS ======== -->
+<section class="section">
+  <div class="container">
+    <div class="section-header fade-in">
+      <span class="section-label">You May Also Like</span>
+      <h2 class="section-title">Curated For You</h2>
+      <div class="divider-gold"></div>
+    </div>
+    <div class="products-grid" id="related-products">
+      <div class="product-card skeleton" style="min-height:420px;"></div>
+      <div class="product-card skeleton" style="min-height:420px;"></div>
+      <div class="product-card skeleton" style="min-height:420px;"></div>
+    </div>
+  </div>
+</section>
+
+<!-- CART + OVERLAYS (shared) -->
+<div class="cart-overlay" id="cart-overlay" onclick="closeCart()"></div>
+<div class="cart-drawer" id="cart-drawer">
+  <div class="cart-header">
+    <h3>Shopping Bag <span id="cart-header-count" style="font-size:14px;color:var(--text-muted);font-family:var(--font-sans);font-weight:400;"></span></h3>
+    <button class="cart-close" onclick="closeCart()"><i class="fas fa-times"></i></button>
+  </div>
+  <div class="cart-items" id="cart-items-list">
+    <div class="cart-empty" id="cart-empty-state">
+      <i class="fas fa-shopping-bag"></i>
+      <p>Your bag is empty</p>
+      <a href="shop.html" class="btn btn-secondary btn-sm" onclick="closeCart()">Start Shopping</a>
+    </div>
+  </div>
+  <div class="cart-footer" id="cart-footer" style="display:none;">
+    <div class="cart-subtotal">
+      <span class="cart-subtotal-label">Subtotal</span>
+      <span class="cart-subtotal-value" id="cart-total">$0</span>
+    </div>
+    <p class="cart-free-ship" id="cart-ship-msg"><i class="fas fa-truck"></i> Free shipping on this order!</p>
+    <a href="checkout.html" class="btn btn-secondary btn-full btn-lg">Proceed to Checkout <i class="fas fa-arrow-right" style="font-size:11px;"></i></a>
+    <a href="shop.html" class="btn btn-ghost btn-full" style="margin-top:8px;" onclick="closeCart()">Continue Shopping</a>
+  </div>
+</div>
+
+<div class="toast-container" id="toast-container"></div>
+<div class="lightbox" id="lightbox">
+  <button class="lightbox-close" onclick="closeLightbox()"><i class="fas fa-times"></i></button>
+  <img src="" alt="Product" id="lightbox-img" />
+</div>
+<button class="scroll-top" id="scroll-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+  <i class="fas fa-chevron-up"></i>
+</button>
+
+<script src="js/cart.js"></script>
+<script src="js/product.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

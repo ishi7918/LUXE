@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LUXE — Premium Luxury Store</title>
+  <meta name="description" content="Discover a curated collection of luxury fragrances, timepieces, accessories, and skincare. Elevate your every day with LUXE." />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" />
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<!-- ======== NAVIGATION ======== -->
+<nav id="navbar">
+  <div class="nav-top">
+    ✦ Free shipping on orders over $150 &nbsp;|&nbsp; Use code <strong>LUXE20</strong> for 20% off ✦
+  </div>
+  <div class="nav-main">
+    <div class="container">
+      <div class="nav-inner">
+        <!-- Logo -->
+        <a href="index.html" class="nav-logo">
+          <span class="logo-text">LUXE</span>
+          <span class="logo-tagline">Premium Collection</span>
+        </a>
+
+        <!-- Desktop Links -->
+        <ul class="nav-links">
+          <li><a href="index.html" class="nav-link active">Home</a></li>
+          <li><a href="shop.html" class="nav-link">Shop</a></li>
+          <li><a href="shop.html#categories" class="nav-link">Categories</a></li>
+          <li><a href="about.html" class="nav-link">About</a></li>
+          <li><a href="contact.html" class="nav-link">Contact</a></li>
+        </ul>
+
+        <!-- Actions -->
+        <div class="nav-actions">
+          <button class="btn-icon" title="Search" onclick="document.getElementById('search-overlay').classList.toggle('open')">
+            <i class="fas fa-search"></i>
+          </button>
+          <button class="btn-icon" title="Wishlist" onclick="window.location.href='shop.html'">
+            <i class="far fa-heart"></i>
+            <span class="cart-count" id="wishlist-count">0</span>
+          </button>
+          <button class="btn-icon cart-badge" title="Cart" onclick="openCart()">
+            <i class="fas fa-shopping-bag"></i>
+            <span class="cart-count" id="cart-count">0</span>
+          </button>
+          <button class="hamburger" id="hamburger" onclick="toggleMobileNav()">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile Nav -->
+<nav class="nav-mobile" id="mobileNav">
+  <button class="btn-icon" onclick="toggleMobileNav()" style="position:absolute;top:24px;right:24px;"><i class="fas fa-times"></i></button>
+  <a href="index.html" class="nav-link" onclick="toggleMobileNav()">Home</a>
+  <a href="shop.html" class="nav-link" onclick="toggleMobileNav()">Shop</a>
+  <a href="shop.html#categories" class="nav-link" onclick="toggleMobileNav()">Categories</a>
+  <a href="about.html" class="nav-link" onclick="toggleMobileNav()">About</a>
+  <a href="contact.html" class="nav-link" onclick="toggleMobileNav()">Contact</a>
+</nav>
+
+<!-- Search Overlay -->
+<div id="search-overlay" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.85);z-index:2000;align-items:center;justify-content:center;padding:24px;">
+  <button onclick="document.getElementById('search-overlay').style.display='none'" style="position:absolute;top:24px;right:24px;background:none;border:none;color:white;font-size:28px;cursor:pointer;">&times;</button>
+  <div style="width:100%;max-width:600px;">
+    <p style="color:rgba(255,255,255,0.5);font-size:11px;letter-spacing:3px;text-transform:uppercase;text-align:center;margin-bottom:24px;">Search our collection</p>
+    <div style="position:relative;">
+      <input id="search-input" type="text" placeholder="Search products..." oninput="handleSearch(this.value)"
+        style="width:100%;padding:20px 56px 20px 24px;border:none;border-radius:8px;font-size:18px;outline:none;background:white;color:#1a1a1a;" />
+      <i class="fas fa-search" style="position:absolute;right:20px;top:50%;transform:translateY(-50%);color:#9a9a9a;font-size:16px;"></i>
+    </div>
+    <div id="search-results" style="margin-top:16px;"></div>
+  </div>
+</div>
+
+<!-- ======== HERO SECTION ======== -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-inner">
+      <div class="hero-content fade-in">
+        <div class="hero-badge">
+          <i class="fas fa-star"></i> New Collection 2025
+        </div>
+        <h1 class="hero-title">
+          Crafted for the<br /><em>Extraordinary</em>
+        </h1>
+        <p class="hero-desc">
+          Discover our curated selection of ultra-premium fragrances, timepieces, and accessories. Where artistry meets timeless elegance.
+        </p>
+        <div class="hero-cta">
+          <a href="shop.html" class="btn btn-primary btn-lg">
+            <i class="fas fa-shopping-bag"></i> Shop Now
+          </a>
+          <a href="about.html" class="btn btn-ghost btn-lg">
+            Our Story <i class="fas fa-arrow-right" style="font-size:11px;"></i>
+          </a>
+        </div>
+        <div class="hero-stats">
+          <div>
+            <span class="hero-stat-value">12K+</span>
+            <span class="hero-stat-label">Happy Clients</span>
+          </div>
+          <div>
+            <span class="hero-stat-value">350+</span>
+            <span class="hero-stat-label">Luxury Items</span>
+          </div>
+          <div>
+            <span class="hero-stat-value">15+</span>
+            <span class="hero-stat-label">Years of Craft</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-image-wrap fade-in fade-in-delay-2">
+        <img
+          src="https://images.pexels.com/photos/17567999/pexels-photo-17567999.jpeg?auto=compress&cs=tinysrgb&w=900"
+          alt="Luxury Perfume"
+          class="hero-img-main"
+        />
+        <div class="hero-badge-float bottom-left">
+          <div class="float-icon"><i class="fas fa-certificate"></i></div>
+          <div>
+            <span class="float-label">Authenticity</span>
+            <span class="float-value">Guaranteed</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======== PROMO STRIP ======== -->
+<div class="promo-strip">
+  <div class="marquee-track" id="marqueeTrack">
+    <span class="marquee-item"><span class="marquee-dot"></span> Free Shipping Over $150</span>
+    <span class="marquee-item"><span class="marquee-dot"></span> Authentic Luxury Goods</span>
+    <span class="marquee-item"><span class="marquee-dot"></span> 30-Day Free Returns</span>
+    <span class="marquee-item"><span class="marquee-dot"></span> Secured Payment</span>
+    <span class="marquee-item"><span class="marquee-dot"></span> Expert Curation</span>
+    <span class="marquee-item"><span class="marquee-dot"></span> Gift Wrapping Available</span>
+    <span class="marquee-item"><span class="marquee-dot"></span> Free Shipping Over $150</span>
+    <span class="marquee-item"><span class="marquee-dot"></span> Authentic Luxury Goods</span>
+    <span class="marquee-item"><span class="marquee-dot"></span> 30-Day Free Returns</span>
+    <span class="marquee-item"><span class="marquee-dot"></span> Secured Payment</span>
+    <span class="marquee-item"><span class="marquee-dot"></span> Expert Curation</span>
+    <span class="marquee-item"><span class="marquee-dot"></span> Gift Wrapping Available</span>
+  </div>
+</div>
+
+<!-- ======== FEATURED PRODUCTS ======== -->
+<section class="section">
+  <div class="container">
+    <div class="section-header fade-in">
+      <span class="section-label">Featured Collection</span>
+      <h2 class="section-title">Our Finest Selections</h2>
+      <p class="section-subtitle">Handpicked luxury pieces that define sophistication and unparalleled craftsmanship.</p>
+      <div class="divider-gold"></div>
+    </div>
+
+    <div class="products-grid" id="featured-products">
+      <!-- Populated via JS -->
+      <div class="product-card skeleton" style="min-height:420px;"></div>
+      <div class="product-card skeleton" style="min-height:420px;"></div>
+      <div class="product-card skeleton" style="min-height:420px;"></div>
+      <div class="product-card skeleton" style="min-height:420px;"></div>
+    </div>
+
+    <div style="text-align:center;margin-top:48px;" class="fade-in">
+      <a href="shop.html" class="btn btn-outline btn-lg">
+        View All Products <i class="fas fa-arrow-right" style="font-size:11px;"></i>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ======== CATEGORIES ======== -->
+<section class="section" style="background:var(--cream);" id="categories">
+  <div class="container">
+    <div class="section-header fade-in">
+      <span class="section-label">Shop by Category</span>
+      <h2 class="section-title">Explore Our World</h2>
+      <div class="divider-gold"></div>
+    </div>
+
+    <div class="categories-grid fade-in">
+      <div class="category-card" onclick="filterCategory('Fragrances')">
+        <img src="https://images.pexels.com/photos/33820361/pexels-photo-33820361.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Fragrances" />
+        <div class="category-overlay">
+          <div class="category-icon"><i class="fas fa-spray-can"></i></div>
+          <span class="category-name">Fragrances</span>
+          <span class="category-count">24 Products</span>
+        </div>
+      </div>
+      <div class="category-card" onclick="filterCategory('Watches')">
+        <img src="https://images.pexels.com/photos/8839887/pexels-photo-8839887.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Watches" />
+        <div class="category-overlay">
+          <div class="category-icon"><i class="far fa-clock"></i></div>
+          <span class="category-name">Timepieces</span>
+          <span class="category-count">18 Products</span>
+        </div>
+      </div>
+      <div class="category-card" onclick="filterCategory('Bags')">
+        <img src="https://images.pexels.com/photos/8743973/pexels-photo-8743973.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Bags" />
+        <div class="category-overlay">
+          <div class="category-icon"><i class="fas fa-shopping-bag"></i></div>
+          <span class="category-name">Handbags</span>
+          <span class="category-count">32 Products</span>
+        </div>
+      </div>
+      <div class="category-card" onclick="filterCategory('Skincare')">
+        <img src="https://images.pexels.com/photos/3685530/pexels-photo-3685530.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Skincare" />
+        <div class="category-overlay">
+          <div class="category-icon"><i class="fas fa-leaf"></i></div>
+          <span class="category-name">Skincare</span>
+          <span class="category-count">41 Products</span>
+        </div>
+      </div>
+      <div class="category-card" onclick="filterCategory('Accessories')">
+        <img src="https://images.pexels.com/photos/30748146/pexels-photo-30748146.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Accessories" />
+        <div class="category-overlay">
+          <div class="category-icon"><i class="fas fa-gem"></i></div>
+          <span class="category-name">Accessories</span>
+          <span class="category-count">56 Products</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======== PROMOTIONAL BANNER ======== -->
+<section class="promo-banner">
+  <div class="container">
+    <div class="promo-inner">
+      <div class="promo-content fade-in">
+        <span class="section-label">Limited Time Offer</span>
+        <h2 class="promo-title">Indulge in<br />Pure Luxury</h2>
+        <p class="promo-desc">
+          Elevate your collection with our exclusive seasonal sale. Rare fragrances, fine timepieces, and handcrafted accessories — all at exceptional value.
+        </p>
+        <div class="promo-code-wrap">
+          <div class="promo-code-box">
+            <div>
+              <span class="code-label">Use Code</span>
+              <span class="code-value">LUXE20</span>
+            </div>
+          </div>
+          <button class="btn btn-primary" onclick="copyPromoCode()">
+            <i class="far fa-copy"></i> Copy Code
+          </button>
+        </div>
+      </div>
+      <div class="promo-timer fade-in fade-in-delay-2">
+        <span class="timer-label">Offer Ends In</span>
+        <div class="timer-blocks">
+          <div class="timer-block">
+            <span class="timer-num" id="timer-days">02</span>
+            <span class="timer-unit">Days</span>
+          </div>
+          <span class="timer-sep">:</span>
+          <div class="timer-block">
+            <span class="timer-num" id="timer-hours">14</span>
+            <span class="timer-unit">Hours</span>
+          </div>
+          <span class="timer-sep">:</span>
+          <div class="timer-block">
+            <span class="timer-num" id="timer-mins">38</span>
+            <span class="timer-unit">Mins</span>
+          </div>
+          <span class="timer-sep">:</span>
+          <div class="timer-block">
+            <span class="timer-num" id="timer-secs">45</span>
+            <span class="timer-unit">Secs</span>
+          </div>
+        </div>
+        <a href="shop.html" class="btn btn-outline" style="border-color:rgba(255,255,255,0.3);color:var(--white);margin-top:8px;">
+          Shop the Sale <i class="fas fa-arrow-right" style="font-size:11px;"></i>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======== TESTIMONIALS ======== -->
+<section class="section testimonials">
+  <div class="container">
+    <div class="section-header fade-in">
+      <span class="section-label">Client Testimonials</span>
+      <h2 class="section-title">Voices of Elegance</h2>
+      <p class="section-subtitle">Discover what our discerning clientele say about their LUXE experience.</p>
+      <div class="divider-gold"></div>
+    </div>
+
+    <div class="testimonials-grid">
+      <div class="testimonial-card fade-in">
+        <div class="testimonial-stars">
+          <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+        </div>
+        <p class="testimonial-text">"Absolutely breathtaking quality. The Noir Élégance fragrance lasts all day and draws compliments everywhere I go. Worth every penny for a true luxury experience."</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">SL</div>
+          <div>
+            <span class="author-name">Sophia Laurent</span>
+            <span class="author-title">Fashion Consultant, Paris</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-card fade-in fade-in-delay-1">
+        <div class="testimonial-stars">
+          <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+        </div>
+        <p class="testimonial-text">"The precision and craftsmanship of the Prestige Chronograph are unmatched. I have worn this watch daily for six months and it still looks brand new. A true heirloom piece."</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">AD</div>
+          <div>
+            <span class="author-name">Alexandre Dubois</span>
+            <span class="author-title">Executive Director, Geneva</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-card fade-in fade-in-delay-2">
+        <div class="testimonial-stars">
+          <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+        </div>
+        <p class="testimonial-text">"Simply the most beautiful bag I have ever owned. The leather quality is exceptional — butter-soft yet durable. The gold hardware catches the light perfectly. LUXE has a client for life."</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">CB</div>
+          <div>
+            <span class="author-name">Charlotte Beaumont</span>
+            <span class="author-title">Creative Director, London</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Trust Badges -->
+    <div class="fade-in" style="display:flex;align-items:center;justify-content:center;gap:48px;margin-top:64px;padding-top:48px;border-top:1px solid var(--border);flex-wrap:wrap;">
+      <div style="text-align:center;">
+        <div style="font-size:28px;color:var(--gold);margin-bottom:6px;"><i class="fas fa-shield-alt"></i></div>
+        <div style="font-size:12px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--text-secondary);">100% Authentic</div>
+      </div>
+      <div style="text-align:center;">
+        <div style="font-size:28px;color:var(--gold);margin-bottom:6px;"><i class="fas fa-undo"></i></div>
+        <div style="font-size:12px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--text-secondary);">Free Returns</div>
+      </div>
+      <div style="text-align:center;">
+        <div style="font-size:28px;color:var(--gold);margin-bottom:6px;"><i class="fas fa-lock"></i></div>
+        <div style="font-size:12px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--text-secondary);">Secure Payments</div>
+      </div>
+      <div style="text-align:center;">
+        <div style="font-size:28px;color:var(--gold);margin-bottom:6px;"><i class="fas fa-shipping-fast"></i></div>
+        <div style="font-size:12px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--text-secondary);">Fast Shipping</div>
+      </div>
+      <div style="text-align:center;">
+        <div style="font-size:28px;color:var(--gold);margin-bottom:6px;"><i class="fas fa-gift"></i></div>
+        <div style="font-size:12px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--text-secondary);">Gift Wrapping</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======== NEWSLETTER ======== -->
+<section class="section newsletter">
+  <div class="container">
+    <div class="newsletter-inner">
+      <div class="newsletter-perks fade-in">
+        <span class="section-label">Join Our Circle</span>
+        <h2 class="section-title">Stay in the<br /><em style="font-style:italic;color:var(--gold-dark);">Know</em></h2>
+        <p class="section-subtitle" style="text-align:left;margin:16px 0 36px;">Be first to discover new arrivals, exclusive previews, and members-only offers.</p>
+
+        <div class="perk-item">
+          <div class="perk-icon"><i class="fas fa-percentage"></i></div>
+          <div>
+            <p class="perk-title">10% Welcome Discount</p>
+            <p class="perk-desc">Receive an exclusive discount code on your very first order.</p>
+          </div>
+        </div>
+        <div class="perk-item">
+          <div class="perk-icon"><i class="fas fa-bell"></i></div>
+          <div>
+            <p class="perk-title">Early Access</p>
+            <p class="perk-desc">Be first to shop new collections before they open to the public.</p>
+          </div>
+        </div>
+        <div class="perk-item">
+          <div class="perk-icon"><i class="fas fa-crown"></i></div>
+          <div>
+            <p class="perk-title">VIP Member Benefits</p>
+            <p class="perk-desc">Exclusive invitations, complimentary gifts, and curated lookbooks.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="newsletter-form-wrap fade-in fade-in-delay-2">
+        <h3 class="newsletter-form-title">Subscribe &amp; Save</h3>
+        <p class="newsletter-form-sub">No spam, ever. Unsubscribe at any time.</p>
+        <form onsubmit="handleNewsletter(event)">
+          <div class="form-group">
+            <input type="text" class="input-field" placeholder="Your full name" required />
+          </div>
+          <div class="input-group">
+            <input type="email" class="input-field" placeholder="your@email.com" required id="newsletter-email" />
+            <button type="submit" class="btn btn-primary">
+              <i class="fas fa-paper-plane"></i>
+            </button>
+          </div>
+          <p class="privacy-note">
+            <i class="fas fa-lock" style="color:var(--gold);font-size:10px;"></i>
+            Your privacy is protected. We never share your data.
+          </p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======== FAQ ======== -->
+<section class="section faq-section">
+  <div class="container">
+    <div class="section-header fade-in">
+      <span class="section-label">Got Questions?</span>
+      <h2 class="section-title">Frequently Asked</h2>
+      <div class="divider-gold"></div>
+    </div>
+
+    <div class="faq-list fade-in">
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          <span>How do I verify the authenticity of my purchase?</span>
+          <div class="faq-icon"><i class="fas fa-plus"></i></div>
+        </div>
+        <div class="faq-answer">
+          <p>Every LUXE product comes with a Certificate of Authenticity and a unique holographic seal. You can verify authenticity via our online verification portal using the serial number printed on your certificate. All items are sourced directly from official brand distributors and authorized retailers.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          <span>What is your returns and refund policy?</span>
+          <div class="faq-icon"><i class="fas fa-plus"></i></div>
+        </div>
+        <div class="faq-answer">
+          <p>We offer complimentary 30-day returns on all items in original, unused condition with original packaging. Simply contact our concierge team and we will arrange a free collection. Refunds are processed within 5–7 business days to your original payment method.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          <span>Do you offer international shipping?</span>
+          <div class="faq-icon"><i class="fas fa-plus"></i></div>
+        </div>
+        <div class="faq-answer">
+          <p>Yes, we ship to over 120 countries worldwide. Standard international delivery takes 5–10 business days. Express delivery (2–3 days) is available for most destinations. Orders over $150 qualify for complimentary standard shipping. Customs duties and taxes may apply based on your location.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          <span>What payment methods do you accept?</span>
+          <div class="faq-icon"><i class="fas fa-plus"></i></div>
+        </div>
+        <div class="faq-answer">
+          <p>We accept all major credit and debit cards (Visa, Mastercard, Amex), PayPal, Apple Pay, Google Pay, and bank transfers for larger orders. All transactions are secured with 256-bit SSL encryption. We also offer Buy Now Pay Later with Klarna and Afterpay.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          <span>Do you offer gift wrapping and personalisation?</span>
+          <div class="faq-icon"><i class="fas fa-plus"></i></div>
+        </div>
+        <div class="faq-answer">
+          <p>Absolutely. Our complimentary gift wrapping service includes our signature black and gold presentation box, ribbon, and a personalised handwritten card. You can add a custom message at checkout. We also offer luxury engraving and monogramming on select items for an additional fee.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          <span>How do I care for my luxury items?</span>
+          <div class="faq-icon"><i class="fas fa-plus"></i></div>
+        </div>
+        <div class="faq-answer">
+          <p>Each product arrives with detailed care instructions tailored to the material and type. For leather goods, we recommend conditioning every 3–6 months. For fragrances, store away from direct sunlight. For timepieces, service is recommended every 3–5 years. Our concierge team is always available for personalised care advice.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======== FOOTER ======== -->
+<footer>
+  <div class="container">
+    <div class="footer-main">
+      <div class="footer-brand">
+        <div class="logo-text">LUXE</div>
+        <span class="logo-tagline">Premium Collection</span>
+        <p class="footer-desc">
+          Curating the world's finest luxury goods for those who appreciate the extraordinary. Where craftsmanship meets timeless elegance.
+        </p>
+        <div class="footer-social">
+          <a href="#" class="social-btn" title="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="social-btn" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" class="social-btn" title="Twitter"><i class="fab fa-twitter"></i></a>
+          <a href="#" class="social-btn" title="Pinterest"><i class="fab fa-pinterest-p"></i></a>
+          <a href="#" class="social-btn" title="YouTube"><i class="fab fa-youtube"></i></a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4 class="footer-col-title">Quick Links</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="shop.html">Shop All</a></li>
+          <li><a href="about.html">Our Story</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+          <li><a href="shop.html#categories">Categories</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4 class="footer-col-title">Customer Care</h4>
+        <ul>
+          <li><a href="index.html#faq">FAQ</a></li>
+          <li><a href="#">Shipping Info</a></li>
+          <li><a href="#">Returns Policy</a></li>
+          <li><a href="#">Size Guide</a></li>
+          <li><a href="#">Track Order</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4 class="footer-col-title">Get in Touch</h4>
+        <div class="footer-contact-item">
+          <i class="fas fa-map-marker-alt"></i>
+          <span>14 Maison d'Or Avenue, Paris, France 75001</span>
+        </div>
+        <div class="footer-contact-item">
+          <i class="fas fa-phone"></i>
+          <span>+1 (800) 589-LUXE</span>
+        </div>
+        <div class="footer-contact-item">
+          <i class="fas fa-envelope"></i>
+          <span>concierge@luxestore.com</span>
+        </div>
+        <div class="footer-contact-item">
+          <i class="fas fa-clock"></i>
+          <span>Mon–Sat: 9AM–8PM (EST)</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p class="footer-copy">© 2025 LUXE Premium Collection. All rights reserved.</p>
+      <div class="footer-bottom-links">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+        <a href="#">Cookie Policy</a>
+      </div>
+      <div class="footer-payment-icons">
+        <span class="pay-icon">VISA</span>
+        <span class="pay-icon">MC</span>
+        <span class="pay-icon">AMEX</span>
+        <span class="pay-icon">PayPal</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ======== CART DRAWER ======== -->
+<div class="cart-overlay" id="cart-overlay" onclick="closeCart()"></div>
+<div class="cart-drawer" id="cart-drawer">
+  <div class="cart-header">
+    <h3>Shopping Bag <span id="cart-header-count" style="font-size:14px;color:var(--text-muted);font-family:var(--font-sans);font-weight:400;"></span></h3>
+    <button class="cart-close" onclick="closeCart()"><i class="fas fa-times"></i></button>
+  </div>
+  <div class="cart-items" id="cart-items-list">
+    <div class="cart-empty" id="cart-empty-state">
+      <i class="fas fa-shopping-bag"></i>
+      <p>Your bag is empty</p>
+      <a href="shop.html" class="btn btn-secondary btn-sm" onclick="closeCart()">Start Shopping</a>
+    </div>
+  </div>
+  <div class="cart-footer" id="cart-footer" style="display:none;">
+    <div class="cart-subtotal">
+      <span class="cart-subtotal-label">Subtotal</span>
+      <span class="cart-subtotal-value" id="cart-total">$0</span>
+    </div>
+    <p class="cart-free-ship" id="cart-ship-msg"><i class="fas fa-truck"></i> Free shipping on this order!</p>
+    <a href="checkout.html" class="btn btn-secondary btn-full btn-lg">
+      Proceed to Checkout <i class="fas fa-arrow-right" style="font-size:11px;"></i>
+    </a>
+    <a href="shop.html" class="btn btn-ghost btn-full" style="margin-top:8px;" onclick="closeCart()">
+      Continue Shopping
+    </a>
+  </div>
+</div>
+
+<!-- Toast Container -->
+<div class="toast-container" id="toast-container"></div>
+
+<!-- Image Lightbox -->
+<div class="lightbox" id="lightbox">
+  <button class="lightbox-close" onclick="closeLightbox()"><i class="fas fa-times"></i></button>
+  <img src="" alt="Product" id="lightbox-img" />
+</div>
+
+<!-- Scroll To Top -->
+<button class="scroll-top" id="scroll-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+  <i class="fas fa-chevron-up"></i>
+</button>
+
+<!-- Scripts -->
+<script src="js/cart.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
